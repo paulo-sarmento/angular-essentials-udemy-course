@@ -1,0 +1,33 @@
+import { Component, Input } from '@angular/core';
+import { TaskComponent } from './task/task.component';
+import { NewTaskComponent } from './new-task/new-task.component';
+import { TasksService } from './tasks.service';
+
+import { type User } from '../../typings/user.interface';
+
+@Component({
+  selector: 'app-tasks',
+  standalone: true,
+  imports: [TaskComponent, NewTaskComponent],
+  templateUrl: './tasks.component.html',
+  styleUrl: './tasks.component.css',
+})
+export class TasksComponent {
+  // @Input() userName: string | undefined;
+  @Input() user!: User;
+  isAddingTask = false;
+
+  constructor(private tasksService: TasksService) {}
+
+  get selectedUserTasks() {
+    return this.tasksService.getUserTasks(this.user.id);
+  }
+
+  onStartAddingTask() {
+    this.isAddingTask = true;
+  }
+
+  onCloseAddingTask() {
+    this.isAddingTask = false;
+  }
+}
